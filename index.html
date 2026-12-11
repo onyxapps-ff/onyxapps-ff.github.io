@@ -161,11 +161,12 @@ footer .links{display:flex;gap:20px;justify-content:center;margin-bottom:12px}
 </section>
 
 <footer>
-  <div class="links"><a href="#" data-k="portal">Il mio abbonamento</a><a href="#" data-k="contact">Contatti</a></div>
+  <div class="links"><a href="#" data-k="portal">Il mio abbonamento</a><a href="#" data-k="contact">Contatti</a><a href="/en/">English</a></div>
   © 2026 Onyx · Pagamenti gestiti da Polar
 </footer>
 </div>
 <script>
+if (!/^it/i.test(navigator.language || "") && !/lang=it/.test(location.search)) location.replace("/en/");
 // ====== I TUOI LINK: incollali qui, tra le virgolette ======
 const LINK = {
   download: "https://github.com/onyxapps-ff/onyxapps-ff.github.io/releases/latest",
