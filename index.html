@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Onyx — app per il tuo PC Windows</title>
+<meta name="description" content="Onyx Bar: il dock per Windows 11 con widget di musica, meteo, sistema e molto altro. Gratis per sempre, widget a 1 € al mese.">
+<meta property="og:title" content="Onyx — il tuo PC, più bello">
+<meta property="og:description" content="Onyx Bar sostituisce la taskbar di Windows 11 con un dock elegante e 40+ widget.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23111%27/%3E%3Crect x=%277%27 y=%2720%27 width=%2718%27 height=%275%27 rx=%272.5%27 fill=%27%238b7bff%27/%3E%3C/svg%3E">
+<style>
+:root{--bg:#07070a;--card:#111116;--line:#22222b;--txt:#ececf1;--mut:#8b8b98;--acc:#8b7bff;--acc2:#4fd1ff}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--txt);font:16px/1.55 "Segoe UI Variable","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.logo{display:flex;gap:10px;align-items:center;font-weight:700;font-size:20px;letter-spacing:.3px}
+.logo i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#2a2a33,#000);box-shadow:inset 0 0 0 1px #3a3a46,0 0 24px #8b7bff44}
+nav .links{display:flex;gap:26px;color:var(--mut);font-size:15px}
+nav .links a:hover{color:var(--txt)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:600;border:1px solid var(--line);background:#16161c;transition:.15s;cursor:pointer}
+.btn:hover{border-color:#3a3a48;transform:translateY(-1px)}
+.btn.main{background:var(--txt);color:#000;border-color:var(--txt)}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
+header{padding:70px 0 40px;text-align:center}
+h1{font-size:clamp(40px,6.4vw,74px);line-height:1.04;letter-spacing:-1.8px;font-weight:750}
+h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:19px;max-width:620px;margin:22px auto 30px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.small{color:var(--mut);font-size:13px;margin-top:14px}
+/* finto desktop con il dock */
+.desk{margin:56px auto 0;max-width:980px;aspect-ratio:16/8.2;border-radius:20px;border:1px solid var(--line);position:relative;overflow:hidden;
+ background:radial-gradient(1200px 500px at 20% 0%,#3b2f7a55,transparent),radial-gradient(900px 500px at 90% 100%,#0e5a7a55,transparent),#0b0b12}
+.dock{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:18px;background:#15151cdd;border:1px solid #2c2c38;backdrop-filter:blur(20px);box-shadow:0 20px 60px #000a}
+.w{height:44px;border-radius:12px;background:#1f1f28;border:1px solid #2d2d3a;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:12.5px;color:#cfcfda;white-space:nowrap}
+.w b{font-weight:600;color:#fff}.w .dot{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#1db954,#0a6b30)}
+.app{width:44px;height:44px;border-radius:12px}
+.sep{width:1px;height:30px;background:#2c2c38;margin:0 2px}
+.pop{position:absolute;left:8%;bottom:84px;width:250px;padding:16px;border-radius:16px;background:#15151cee;border:1px solid #2c2c38;box-shadow:0 20px 60px #000a;text-align:left;font-size:13px}
+.pop .bar{height:5px;border-radius:9px;background:#2a2a35;margin:10px 0 4px;overflow:hidden}.pop .bar i{display:block;height:100%;width:62%;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+section{padding:90px 0 20px}
+h2{font-size:clamp(28px,3.6vw,42px);letter-spacing:-1px;text-align:center}
+.sub{color:var(--mut);text-align:center;max-width:620px;margin:12px auto 44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.card h3{font-size:19px;margin-bottom:6px}.card p{color:var(--mut);font-size:15px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:#1d1d26;border:1px solid var(--line);color:var(--mut);margin-bottom:12px}
+.tag.on{color:#30d158;border-color:#30d15855;background:#30d15814}
+.ico{font-size:26px;margin-bottom:12px}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;max-width:960px;margin:0 auto}
+.price{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column}
+.price.best{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 30px 80px #8b7bff22}
+.price .n{font-size:15px;color:var(--mut);font-weight:600}
+.price .p{font-size:44px;font-weight:750;letter-spacing:-1px;margin:8px 0 2px}.price .p small{font-size:16px;color:var(--mut);font-weight:500}
+.price ul{list-style:none;padding:0;margin:18px 0 24px;color:#cfcfda;font-size:15px;flex:1}
+.price li{padding:6px 0 6px 26px;position:relative}.price li:before{content:"✓";position:absolute;left:0;color:var(--acc)}
+.price li.no{color:var(--mut)}.price li.no:before{content:"–";color:var(--mut)}
+.price .btn{justify-content:center}
+.faq{max-width:760px;margin:0 auto}
+details{border-bottom:1px solid var(--line);padding:18px 4px}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none}summary::-webkit-details-marker{display:none}
+summary:after{content:"+";float:right;color:var(--mut)}details[open] summary:after{content:"–"}
+details p{color:var(--mut);margin-top:10px}
+footer{padding:80px 0 50px;color:var(--mut);font-size:14px;text-align:center}
+footer .links{display:flex;gap:20px;justify-content:center;margin-bottom:12px}
+@media(max-width:720px){nav .links{display:none}.pop{display:none}.dock .w.hide{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="logo" href="#"><i></i>Onyx</a>
+  <div class="links"><a href="#app">App</a><a href="#prezzi">Prezzi</a><a href="#faq">Domande</a><a href="#" data-k="portal">Il mio abbonamento</a></div>
+  <a class="btn" href="#" data-k="download">Scarica gratis</a>
+</nav>
+
+<header>
+  <h1>Il tuo PC,<br><span>finalmente tuo.</span></h1>
+  <p class="lead">Onyx Bar sostituisce la taskbar di Windows 11 con un dock elegante e oltre 40 widget: musica, meteo, sistema, appunti, cartelle e molto altro.</p>
+  <div class="cta">
+    <a class="btn main" href="#" data-k="download">⬇ Scarica Onyx Bar</a>
+    <a class="btn" href="#prezzi">Vedi i prezzi</a>
+  </div>
+  <p class="small">Windows 10 e 11 · 7 giorni con tutto sbloccato · poi gratis per sempre</p>
+
+  <div class="desk" aria-hidden="true">
+    <div class="pop"><b>Spotify</b><div style="color:var(--mut)">In riproduzione</div><div class="bar"><i></i></div><div style="display:flex;justify-content:space-between;color:var(--mut);font-size:11px"><span>2:14</span><span>3:36</span></div></div>
+    <div class="dock">
+      <div class="w"><div class="dot"></div><span><b>In riproduzione</b><br>Spotify</span></div>
+      <div class="w hide">☀️ <span><b>12°</b><br>Bergamo</span></div>
+      <div class="sep"></div>
+      <div class="app" style="background:linear-gradient(135deg,#4285f4,#1a56c4)"></div>
+      <div class="app" style="background:linear-gradient(135deg,#ffb02e,#e0731d)"></div>
+      <div class="app" style="background:linear-gradient(135deg,#5865f2,#3a44c0)"></div>
+      <div class="app" style="background:linear-gradient(135deg,#1db954,#0a6b30)"></div>
+      <div class="app hide" style="background:linear-gradient(135deg,#ff4d6d,#b3123a)"></div>
+      <div class="sep"></div>
+      <div class="w hide">CPU <b>14%</b> · RAM <b>38%</b></div>
+      <div class="w"><span><b>11:42</b><br>ven 11 dic</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="app">
+  <h2>Le app Onyx</h2>
+  <p class="sub">Un unico account per tutte. Prendi solo quello che ti serve, oppure tutto insieme con Onyx Tutto.</p>
+  <div class="grid">
+    <div class="card"><span class="tag on">Disponibile</span><div class="ico">▭</div><h3>Onyx Bar</h3><p>Il dock per Windows 11: app fissate, cartelle di app, ricerca rapida e oltre 40 widget da trascinare dove vuoi.</p></div>
+    <div class="card"><span class="tag">In arrivo</span><div class="ico">▦</div><h3>Onyx Deck</h3><p>Gestisci il tuo stream deck: tasti, icone e azioni, senza programmi pesanti.</p></div>
+    <div class="card"><span class="tag">In arrivo</span><div class="ico">◐</div><h3>Onyx LED</h3><p>Controlla le luci del tuo setup da un'unica app.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Cosa c'è dentro Onyx Bar</h2>
+  <p class="sub">Tutto a portata di clic, senza aprire mille finestre.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+    <div class="card"><h3>🎵 Musica</h3><p>Spotify e YouTube con copertina, canale e controlli. La rotella cambia il volume.</p></div>
+    <div class="card"><h3>📊 Sistema</h3><p>CPU, RAM, temperature, rete, disco e le app che consumano di più.</p></div>
+    <div class="card"><h3>🗂 Mensola</h3><p>Una cartella sempre aperta dove appoggiare i file al posto del desktop.</p></div>
+    <div class="card"><h3>⛅ Meteo e calendario</h3><p>Previsioni, pioggia, vento, festività, conto alla rovescia.</p></div>
+    <div class="card"><h3>📋 Appunti e note</h3><p>Cronologia di ciò che copi, note veloci, calcolatrice, password.</p></div>
+    <div class="card"><h3>🖥 Più schermi</h3><p>Un dock diverso per ogni monitor, che si ricorda tutto.</p></div>
+  </div>
+</section>
+
+<section id="prezzi">
+  <h2>Prezzi semplici</h2>
+  <p class="sub">La versione gratis resta gratis davvero: niente pubblicità, niente avvisi. I widget si sbloccano con un abbonamento. Disdici quando vuoi.</p>
+  <div class="prices">
+    <div class="price">
+      <div class="n">Gratis</div><div class="p">0 €</div><div style="color:var(--mut)">per sempre</div>
+      <ul><li>Dock al posto della taskbar</li><li>App fissate e cartelle di app</li><li>Più schermi</li><li>Nessuna pubblicità</li><li class="no">Widget</li></ul>
+      <a class="btn" href="#" data-k="download">Scarica</a>
+    </div>
+    <div class="price">
+      <div class="n">Onyx Bar · Mensile</div><div class="p">1 € <small>/ mese</small></div><div style="color:var(--mut)">IVA inclusa</div>
+      <ul><li>Tutto della versione gratis</li><li>Tutti i widget, anche quelli nuovi</li><li>Aggiornamenti automatici</li><li>Vale su 2 PC</li></ul>
+      <a class="btn" href="#" data-k="monthly">Abbonati</a>
+    </div>
+    <div class="price best">
+      <div class="n">Onyx Bar · Annuale <span class="tag on" style="margin:0 0 0 6px">Risparmi 2 €</span></div><div class="p">9,99 € <small>/ anno</small></div><div style="color:var(--mut)">IVA inclusa</div>
+      <ul><li>Tutto del piano mensile</li><li>Meno di 0,85 € al mese</li><li>Vale su 2 PC</li></ul>
+      <a class="btn acc" href="#" data-k="yearly">Abbonati per un anno</a>
+    </div>
+  </div>
+  <p class="small" style="text-align:center;margin-top:22px">In arrivo: <b>Onyx Tutto</b>, un solo abbonamento per tutte le app Onyx.</p>
+</section>
+
+<section id="faq">
+  <h2>Domande</h2>
+  <div class="faq" style="margin-top:30px">
+    <details><summary>Come funziona la prova?</summary><p>Appena installi Onyx Bar hai 7 giorni con tutto sbloccato, senza inserire la carta. Dopo, l'app resta gratis con dock e app; i widget tornano quando ti abboni.</p></details>
+    <details><summary>Come ricevo la licenza?</summary><p>Subito dopo il pagamento ti arriva una mail con la chiave. Apri Onyx → Impostazioni → Onyx Account, incolla la chiave e premi Attiva.</p></details>
+    <details><summary>Su quanti PC posso usarla?</summary><p>Su 2 PC. Se cambi computer, togli la chiave da quello vecchio (dall'app o dalla pagina del tuo abbonamento) e attivala sul nuovo.</p></details>
+    <details><summary>Posso disdire?</summary><p>Sì, quando vuoi, dalla pagina del tuo abbonamento. Resti abbonato fino alla fine del periodo già pagato.</p></details>
+    <details><summary>Il pagamento è sicuro?</summary><p>I pagamenti sono gestiti da Polar, che si occupa anche di IVA e fatture. Noi non vediamo mai i dati della tua carta.</p></details>
+    <details><summary>Windows dice "Windows ha protetto il PC"</summary><p>Succede con i programmi nuovi. Clicca "Ulteriori informazioni" e poi "Esegui comunque".</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="links"><a href="#" data-k="portal">Il mio abbonamento</a><a href="#" data-k="contact">Contatti</a></div>
+  © 2026 Onyx · Pagamenti gestiti da Polar
+</footer>
+</div>
+<script>
+// ====== I TUOI LINK: incollali qui, tra le virgolette ======
+const LINK = {
+  download: "https://github.com/onyxapps-ff/onyxapps-ff.github.io/releases/latest",
+  monthly: "https://buy.polar.sh/polar_cl_5BHOExl4zaorfETaQh0McPTvOAu2ZXb6y5wNM3e6xri",
+  yearly: "https://buy.polar.sh/polar_cl_HizzovBzHWLTh6YhkRl20ze8wqw45HQw3Kd5J3CTLEd",
+  portal: "https://polar.sh/onyx/portal",
+  contact: "mailto:onyxapps.helpdesk@outlook.com"
+};
+document.querySelectorAll('[data-k]').forEach(a => {
+  const u = LINK[a.dataset.k];
+  if (u) a.href = u; else a.addEventListener('click', e => { e.preventDefault(); alert('Link non ancora inserito'); });
+});
+</script>
+</body>
+</html>
